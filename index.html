@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Anthony's Church, Kuninji | A Sanctuary of Faith</title>
+    <meta name="description" content="Official website of St. Antony's Church, Kuninji. Established 1919. A place of worship, history, and community in Idukki, Kerala.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Config & Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'church-gold': '#D4AF37',
+                        'church-red': '#800020',
+                        'church-cream': '#F5F5DC',
+                        'church-dark': '#1a1a1a',
+                    },
+                    fontFamily: {
+                        'title': ['Cinzel', 'serif'],
+                        'heading': ['Playfair Display', 'serif'],
+                        'body': ['Lato', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'shine': 'shine 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shine: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b5952f;
+        }
+
+        /* Hero Parallax & Overlay */
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1548625361-e88c728e515d?q=80&w=2070&auto=format&fit=crop'); 
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Holy Particle Canvas */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(circle at center, #2a0a10 0%, #000000 100%);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Specific Church Image styling */
+        .church-image-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+        }
+    </style>
+</head>
+<body class="text-gray-200 font-body overflow-x-hidden selection:bg-church-gold selection:text-church-dark">
+
+    <!-- Holy Particles Background -->
+    <div id="canvas-container">
+        <canvas id="holyCanvas"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-4 px-6 lg:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 border-2 border-church-gold rounded-full flex items-center justify-center group-hover:bg-church-gold transition-colors duration-300">
+                    <i class="fas fa-cross text-church-gold group-hover:text-black text-xl"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-title text-xl font-bold text-white tracking-widest group-hover:text-church-gold transition-colors">ST. ANTONY'S</span>
+                    <span class="text-xs text-gray-400 uppercase tracking-widest">Kuninji, Kerala</span>
+                </div>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-bold tracking-widest hover:text-church-gold transition-colors">HISTORY</a>
+                <a href="#patron" class="text-sm font-bold tracking-widest hover:text-church-gold transition-colors">PATRON</a>
+                <a href="#mass" class="text-sm font-bold tracking-widest hover:text-church-gold transition-colors">HOLY MASS</a>
+                <a href="#gallery" class="text-sm font-bold tracking-widest hover:text-church-gold transition-colors">GALLERY</a>
+                <a href="#contact" class="px-6 py-2 border border-church-gold text-church-gold hover:bg-church-gold hover:text-black transition-all duration-300 font-bold text-sm tracking-widest uppercase">Visit Us</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-2xl text-church-gold" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black/95 z-40 transform translate-x-full transition-transform duration-300 flex items-center justify-center">
+        <button class="absolute top-6 right-6 text-3xl text-gray-400 hover:text-white" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="flex flex-col gap-8 text-center">
+            <a href="#about" onclick="toggleMenu()" class="text-2xl font-title text-white hover:text-church-gold">History</a>
+            <a href="#patron" onclick="toggleMenu()" class="text-2xl font-title text-white hover:text-church-gold">Patron Saint</a>
+            <a href="#mass" onclick="toggleMenu()" class="text-2xl font-title text-white hover:text-church-gold">Mass Timings</a>
+            <a href="#gallery" onclick="toggleMenu()" class="text-2xl font-title text-white hover:text-church-gold">Gallery</a>
+            <a href="#contact" onclick="toggleMenu()" class="text-2xl font-title text-white hover:text-church-gold">Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 hero-bg"></div>
+        <div class="absolute inset-0 bg-black/50 z-0"></div> <!-- Dark overlay -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black z-0"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto transform transition-transform duration-1000 translate-y-0 opacity-100">
+            <div class="mb-6 animate-float">
+                <i class="fas fa-church text-5xl md:text-7xl text-church-gold drop-shadow-lg"></i>
+            </div>
+            <h2 class="text-church-gold text-lg md:text-xl font-bold tracking-[0.5em] mb-4 uppercase">Pax Vobiscum</h2>
+            <h1 class="font-title text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 text-glow leading-tight">
+                St. Antony's<br><span class="text-4xl md:text-6xl italic font-heading font-normal text-gray-200">Church, Kuninji</span>
+            </h1>
+            <p class="font-heading italic text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                "A beacon of faith and tradition in the heart of Idukki since 1919."
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="#mass" class="px-8 py-4 bg-church-gold text-black font-bold font-title tracking-wider hover:bg-white transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.4)]">
+                    View Mass Times
+                </a>
+                <a href="#about" class="px-8 py-4 border border-white/30 text-white font-bold font-title tracking-wider hover:bg-white/10 backdrop-blur-sm transition-all duration-300">
+                    Our History
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-church-gold text-2xl"><i class="fas fa-chevron-down"></i></a>
+        </div>
+    </header>
+
+    <!-- About / History Section -->
+    <section id="about" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="relative">
+                        <div class="absolute -inset-4 border border-church-gold/30 rounded-lg transform rotate-2"></div>
+                        <div class="absolute -inset-4 border border-church-gold/30 rounded-lg transform -rotate-2"></div>
+                        <!-- Using a generic beautiful church interior if specific isn't perfect, but here aiming for holy aesthetic -->
+                        <img src="churchout.webp" 
+                             alt="St. Antony's Church Kuninji" 
+                             class="rounded-lg shadow-2xl relative z-10 w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                             onerror="this.src='https://images.unsplash.com/photo-1548544149-4835e62ee5b3?q=80&w=2070&auto=format&fit=crop'">
+                    </div>
+                </div>
+                
+                <div class="reveal">
+                    <h4 class="text-church-gold font-bold tracking-widest uppercase mb-2">Since 1919</h4>
+                    <h2 class="font-title text-4xl md:text-5xl text-white mb-6">A Legacy of Faith</h2>
+                    <p class="text-gray-400 mb-6 leading-relaxed text-lg">
+                        Nestled in the lush greenery of Idukki, St. Antony's Church stands as a testament to the enduring faith of the Kuninji community. Founded in 1919 under the guidance of <strong>Fr. John Arancheril</strong>, what began as a humble filial church of Neeranthanam has grown into a spiritual sanctuary.
+                    </p>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-lg">
+                        The present church, a magnificent structure, was constructed as a Golden Jubilee Memorial under the vicarship of <strong>Fr. George Mulanjananiyil</strong> (1963-1970) and consecrated in 1971. Today, it remains a beacon of hope, belonging to the Eparchy of Kothamangalam.
+                    </p>
+                    
+                    <div class="flex items-center gap-4 text-church-gold">
+                        <i class="fas fa-quote-left text-3xl opacity-50"></i>
+                        <p class="font-heading italic text-xl text-white">"Faith is to believe what you do not see; the reward of this faith is to see what you believe."</p>
+                    </div>
+                    <div class="mt-2 text-right text-sm text-gray-500">- St. Augustine</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats / Timeline Banner -->
+    <section class="py-16 bg-church-gold/10 border-y border-church-gold/20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8 text-center reveal">
+            <div class="glass-panel p-6 rounded-xl hover:bg-church-gold/20 transition-all duration-300">
+                <i class="fas fa-calendar-check text-4xl text-church-gold mb-4"></i>
+                <h3 class="font-title text-3xl font-bold text-white">1919</h3>
+                <p class="text-sm text-gray-400 uppercase tracking-wider mt-2">Founded</p>
+            </div>
+            <div class="glass-panel p-6 rounded-xl hover:bg-church-gold/20 transition-all duration-300">
+                <i class="fas fa-church text-4xl text-church-gold mb-4"></i>
+                <h3 class="font-title text-3xl font-bold text-white">1971</h3>
+                <p class="text-sm text-gray-400 uppercase tracking-wider mt-2">Consecrated</p>
+            </div>
+            <div class="glass-panel p-6 rounded-xl hover:bg-church-gold/20 transition-all duration-300">
+                <i class="fas fa-users text-4xl text-church-gold mb-4"></i>
+                <h3 class="font-title text-3xl font-bold text-white">Community</h3>
+                <p class="text-sm text-gray-400 uppercase tracking-wider mt-2">Syro-Malabar</p>
+            </div>
+            <div class="glass-panel p-6 rounded-xl hover:bg-church-gold/20 transition-all duration-300">
+                <i class="fas fa-map-marker-alt text-4xl text-church-gold mb-4"></i>
+                <h3 class="font-title text-3xl font-bold text-white">Idukki</h3>
+                <p class="text-sm text-gray-400 uppercase tracking-wider mt-2">District</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Patron Saint Section -->
+    <section id="patron" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-church-red/20 skew-y-3 transform origin-top-left scale-110"></div>
+        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center reveal">
+            <div class="inline-block p-3 border border-church-gold rounded-full mb-6">
+                <i class="fas fa-star text-church-gold text-xl"></i>
+            </div>
+            <h2 class="font-title text-4xl md:text-6xl text-white mb-8">St. Anthony of Padua</h2>
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 text-left">
+                    <h3 class="font-heading text-2xl text-church-gold mb-4 italic">"The Saint of Miracles"</h3>
+                    <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                        Our parish is dedicated to St. Anthony, the hammer of heretics and the patron of lost things. His feast is celebrated with great devotion in our parish in **June**, drawing faithful from across the district.
+                    </p>
+                    <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                        We also celebrate the feast of **St. Sebastian** on January 27th, commemorating the date the foundation stone of our original church was laid.
+                    </p>
+                    <div class="bg-black/40 p-6 border-l-4 border-church-gold">
+                        <p class="italic text-gray-400 font-heading">"O Holy St. Anthony, gentlest of Saints, your love for God and Charity for his creatures, made you worthy, when on earth, to possess miraculous powers."</p>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-church-gold blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <img src="sta.jpeg" alt="St Anthony" class="relative rounded-lg shadow-2xl border border-gray-700 w-full object-cover h-96">
+                        <div class="absolute bottom-4 left-4 text-white font-title text-sm tracking-widest bg-black/60 px-3 py-1 rounded">Pray for Us</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mass Timings -->
+    <section id="mass" class="py-24 bg-church-dark relative">
+        <div class="max-w-4xl mx-auto px-6 reveal">
+            <div class="text-center mb-16">
+                <h2 class="font-title text-4xl md:text-5xl text-white mb-4">Holy Mass Schedule</h2>
+                <div class="w-24 h-1 bg-church-gold mx-auto"></div>
+                <p class="text-gray-400 mt-4">Join us in the celebration of the Eucharist</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Sunday Card -->
+                <div class="bg-[#1e1e1e] p-8 rounded-lg border border-gray-800 hover:border-church-gold transition-all duration-300 hover:transform hover:-translate-y-2 group shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-title text-2xl text-white group-hover:text-church-gold transition-colors">Sunday</h3>
+                        <i class="fas fa-sun text-gray-600 group-hover:text-church-gold text-2xl"></i>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center text-gray-300 border-b border-gray-800 pb-2">
+                            <span>Morning Mass</span>
+                            <span class="font-bold text-white">06:30 AM</span>
+                        </li>
+                        <li class="flex justify-between items-center text-gray-300 border-b border-gray-800 pb-2">
+                            <span>High Mass</span>
+                            <span class="font-bold text-white">09:45 AM</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Weekday Card -->
+                <div class="bg-[#1e1e1e] p-8 rounded-lg border border-gray-800 hover:border-church-gold transition-all duration-300 hover:transform hover:-translate-y-2 group shadow-lg">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-title text-2xl text-white group-hover:text-church-gold transition-colors">Weekdays</h3>
+                        <i class="fas fa-praying-hands text-gray-600 group-hover:text-church-gold text-2xl"></i>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center text-gray-300 border-b border-gray-800 pb-2">
+                            <span>Mon - Sat</span>
+                            <span class="font-bold text-white">06:30 AM</span>
+                        </li>
+                        <li class="flex justify-between items-center text-gray-300 border-b border-gray-800 pb-2">
+                            <span class="text-church-gold font-bold">Tuesday Novena</span>
+                            <span class="font-bold text-white">05:00 PM</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <p class="text-sm text-gray-500 italic">* Timings are subject to change during feast days and special occasions.</p>
+            </div>
+        </div>
+    </section>
+
+<!-- Gallery Section -->
+    <section id="gallery" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto reveal">
+            <h2 class="font-title text-4xl text-white text-center mb-12">Gallery of Grace</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 auto-rows-[200px]">
+                <!-- Item 1: Wide -->
+                <div class="md:col-span-2 row-span-2 relative group overflow-hidden rounded-lg cursor-pointer">
+                    <img src="ext.jpg" 
+                         alt="St Antony's Church Exterior" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-6 translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
+                        <h4 class="text-white font-title text-xl">The Church Facade</h4>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="relative group overflow-hidden rounded-lg cursor-pointer">
+                     <img src="alt.jpg" 
+                         alt="Altar" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="relative group overflow-hidden rounded-lg cursor-pointer">
+                     <img src="cnd.jpg" 
+                         alt="Candles" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+                    <div class="absolute bottom-0 left-0 p-4">
+                        <h4 class="text-white font-title text-sm">Light of Faith</h4>
+                    </div>
+                </div>
+
+                <!-- Item 4: Tall -->
+                <div class="row-span-2 relative group overflow-hidden rounded-lg cursor-pointer">
+                     <img src="anto.jpeg" 
+                         alt="Statue" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+                </div>
+                
+                 <!-- Item 5 -->
+                <div class="relative group overflow-hidden rounded-lg cursor-pointer">
+                     <img src="int.jpg" 
+                         alt="Interior" 
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-300"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact -->
+    <section id="contact" class="py-24 bg-gradient-to-t from-black to-[#1a0505]">
+        <div class="max-w-6xl mx-auto px-6 reveal">
+            <div class="bg-[#0f0f0f] border border-church-gold/30 rounded-2xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                <!-- Info -->
+                <div class="p-10 md:w-1/2 flex flex-col justify-center">
+                    <h3 class="font-title text-3xl text-white mb-8">Get in Touch</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-church-gold/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-church-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">Address</h4>
+                                <p class="text-gray-400">St. Antony's Church, Kuninji<br>Vazhithala P.O, Idukki District<br>Kerala, 685 583</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-church-gold/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone-alt text-church-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">Phone</h4>
+                                <p class="text-gray-400">04862-285003</p>
+                            </div>
+                        </div>
+
+                         <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-full bg-church-gold/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-church-gold"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-white font-bold mb-1">Diocese</h4>
+                                <p class="text-gray-400">Eparchy of Kothamangalam</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=St.+Antony's+Church+Kuninji" target="_blank" class="mt-10 inline-flex items-center gap-2 text-church-gold hover:text-white transition-colors">
+                        <span>Get Directions on Google Maps</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Map Placeholder (Visual) -->
+                <div class="md:w-1/2 bg-gray-800 relative min-h-[300px]">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3929.894376483256!2d76.64771131535492!3d9.847500092955523!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b07d0f1a0e1c2d3%3A0x1234567890abcdef!2sKuninji!5e0!3m2!1sen!2sin!4v1626420000000!5m2!1sen!2sin" 
+                        width="100%" height="100%" style="border:0; filter: grayscale(100%) invert(92%) contrast(83%);" allowfullscreen="" loading="lazy"></iframe>
+                    <div class="absolute inset-0 pointer-events-none border-l border-church-gold/20"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-white/10 text-center">
+        <div class="text-church-gold mb-4 text-2xl">
+            <i class="fas fa-cross"></i>
+        </div>
+        <p class="text-gray-500 font-title tracking-widest text-sm">© <span id="year"></span> St. Antony's Church, Kuninji. All Rights Reserved.</p>
+        <p class="text-gray-700 text-xs mt-2">Designed with Grace</p>
+    </footer>
+    
+    
+    
+    <!-- Scripts -->
+    <script>
+        // Set Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Navbar Transition
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-black/90', 'backdrop-blur-md', 'shadow-lg');
+            } else {
+                navbar.classList.remove('bg-black/90', 'backdrop-blur-md', 'shadow-lg');
+            }
+        });
+
+        // Mobile Menu
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('translate-x-full')) {
+                menu.classList.remove('translate-x-full');
+            } else {
+                menu.classList.add('translate-x-full');
+            }
+        }
+
+        // Scroll Animation (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Holy Particles Animation (Canvas)
+        const canvas = document.getElementById('holyCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = -Math.random() * 1 - 0.5; // Upward float
+                this.radius = Math.random() * 2 + 0.5;
+                this.alpha = Math.random() * 0.5 + 0.1;
+                this.decay = Math.random() * 0.005 + 0.002;
+                this.color = Math.random() > 0.8 ? '#D4AF37' : '#ffffff'; // Gold or White
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+
+                // Mouse interaction (repel)
+                const dx = mouse.x - this.x;
+                const dy = mouse.y - this.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+                if (distance < 100) {
+                    this.x -= dx * 0.03;
+                    this.y -= dy * 0.03;
+                }
+
+                if (this.alpha <= 0 || this.y < -10) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        const mouse = { x: -1000, y: -1000 };
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        function initParticles() {
+            resize();
+            particles = [];
+            for (let i = 0; i < 100; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        initParticles();
+        animate();
+
+    </script>
+</body>
+</html>
